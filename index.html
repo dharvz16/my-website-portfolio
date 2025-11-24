@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="logo">MyPortfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section home-section parallax">
+        <h1>Welcome to My Portfolio</h1>
+        <p>I'm a web developer creating amazing web experiences.</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section parallax">
+        <img src="my-pic.jpg" alt="Profile Picture" class="profile-pic fade-in">
+        <h2>About Me</h2>
+        <p>Hello! Ako si Dharwyn Avy A. Calma, try ko lang gumawa ng website gamit ang hmtl,css and js with the help of AI.</p>
+        <div class="skills">
+            
+            <div class="skill">Skill will be learned:</div>
+            <div class="skill">HTML & CSS</div>
+            <div class="skill">JavaScript</div>
+            
+            
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects-section parallax">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <h3>Project One</h3>
+                <p>A responsive e-commerce website with advanced shopping cart features.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Two</h3>
+                <p>An interactive portfolio website with smooth animations and parallax scrolling.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Three</h3>
+                <p>A web-based quiz application for classroom learning and competition.</p>
+            </div>
+            <div class="project-card">
+                <h3>Project Four</h3>
+                <p>A real-time chat application using modern web sockets and Node.js backend.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section parallax">
+        <h2>Contact Me</h2>
+        <form id="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+            <!-- Contact Info -->
+        <div class="contact-info">
+            <a href="mailto:dacalma16@gmail/com" target="_blank">📧 Email</a>
+            <a href="https://wa.me/639123456789" target="_blank">📱 WhatsApp</a>
+            <a href="https://www.linkedin.com/in/dharwyn-avy-calma-3443a6193/" target="_blank">🔗 LinkedIn</a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+:root {
+    --primary: #2A004E;
+    --secondary: #500073;
+    --accent: #C62300;
+    --highlight: #F14A00;
+    --text-color: #fff;
+    --bg-color: #0d0d0d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+nav {
+    position: fixed;
+    width: 100%;
+    background: var(--primary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    z-index: 1000;
+    transition: background 0.3s;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--highlight);
+}
+
+nav .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav .nav-links li a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav .nav-links li a.active {
+    color: var(--highlight);
+}
+
+nav .nav-links li a:hover {
+    color: var(--accent);
+}
+
+/* Sections */
+.section {
+    min-height: 100vh;
+    padding: 100px 50px 50px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Parallax */
+.parallax {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+.home-section { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
+.about-section { background: linear-gradient(135deg, var(--secondary), var(--accent)); }
+.projects-section { background: linear-gradient(135deg, var(--accent), var(--highlight)); }
+.contact-section { background: linear-gradient(135deg, var(--highlight), var(--primary)); }
+
+.home-section h1, .about-section h2, .projects-section h2, .contact-section h2 {
+    margin-bottom: 1rem;
+}
+
+/* Fade-in animations */
+.fade-in { opacity: 0; transform: translateY(50px); transition: opacity 1s ease-out, transform 1s ease-out; }
+.fade-in.show { opacity: 1; transform: translateY(0); }
+
+/* Projects grid animations */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.project-card {
+    background: var(--secondary);
+    padding: 1.5rem;
+    border-radius: 10px;
+    transition: transform 0.5s, box-shadow 0.5s;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.project-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* Contact form */
+#contact-form { display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 500px; }
+#contact-form input, #contact-form textarea {
+    padding: 0.8rem; border-radius: 5px; border: none; font-size: 1rem;
+}
+#contact-form button {
+    padding: 0.8rem; border-radius: 5px; border: none;
+    background: var(--primary); color: #fff; font-weight: bold;
+    cursor: pointer; transition: background 0.3s;
+}
+#contact-form button:hover { background: var(--highlight); }
+
+
+.contact-info {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-info a {
+    background: var(--primary);
+    color: var(--highlight);
+    padding: 0.8rem 1.2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.contact-info a:hover {
+    background: var(--highlight);
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+
+/* Parallax effect already handled in JS using background-position */
+.section {
+    background-attachment: scroll; /* JS will control Y offset */
+    transition: background-position 0.2s;
+}
+
+/* Reveal animation for fade-in */
+.fade-in {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered project cards animation */
+.project-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.project-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Smooth navbar color transition on scroll */
+nav {
+    transition: background 0.3s, box-shadow 0.3s;
+}
+nav.scrolled {
+    background: rgba(42,0,78,0.95);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    border: 4px solid var(--highlight);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.profile-pic:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
